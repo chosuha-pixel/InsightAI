@@ -42,21 +42,28 @@ h1, h2, h3, p, label {
     border-radius: 8px !important;
 }
 
-/* Button */
-.stButton button {
+/* Tombol Analisis */
+.stButton > button,
+.stButton > button p,
+.stButton > button span,
+.stButton > button div {
     background-color: #2563EB !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     border: none !important;
     border-radius: 8px !important;
     font-weight: 600 !important;
-    height: 45px;
 }
 
-/* Button hover */
-.stButton button:hover {
+/* Saat tombol disentuh */
+.stButton > button:hover,
+.stButton > button:hover p,
+.stButton > button:hover span {
     background-color: #1D4ED8 !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
+
 
 /* Footer */
 .footer {
