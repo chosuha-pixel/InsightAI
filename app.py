@@ -89,7 +89,6 @@ if menu == "Deteksi AI Text":
         st.session_state.ai_text_input = st.session_state.ai_text_saved
 
     st.text_area(
-        "Masukkan teks:",
         key="ai_text_input",
         on_change=save_ai_text,
         height=200,
@@ -138,7 +137,6 @@ else:
         st.session_state.hoax_text_input = st.session_state.hoax_text_saved
 
     st.text_area(
-        "Masukkan berita:",
         key="hoax_text_input",
         on_change=save_hoax_text,
         height=200,
