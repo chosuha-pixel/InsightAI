@@ -1,3 +1,4 @@
+
 import streamlit as st
 import joblib
 
@@ -25,18 +26,36 @@ menu = st.sidebar.selectbox(
     ["Deteksi AI Text", "Deteksi Hoaks Politik"]
 )
 
-text = st.text_area("Masukkan teks untuk dianalisis:")
+if menu == "Deteksi AI Text":
+    st.subheader("Deteksi AI Text")
+    text = st.text_area(
+        "Masukkan teks untuk mendeteksi AI:",
+        key="ai_text"
+    )
 
-if st.button("Analisis"):
-    if not text.strip():
-        st.warning("Masukkan teks terlebih dahulu.")
-    elif menu == "Deteksi AI Text":
-        result = ai_model.predict(ai_tfidf.transform([text]))[0]
-        if result == 1:
-            st.warning("Teks terdeteksi sebagai AI")
+    if st.button("Analisis AI"):
+        if text.strip():
+            vector = ai_tfidf.transform([text])
+            result = ai_model.predict(vector)[0]
+
+            if result == 1:
+                st.warning("Teks terdeteksi sebagai AI")
+            else:
+                st.success("Teks terdeteksi sebagai Human")
         else:
-            st.success("Teks terdeteksi sebagai Human")
-    else:
-        result = fake_model.predict(fake_tfidf.transform([text]))[0]
-        st.write("Hasil prediksi kelas:", result)
-      
+            st.warning("Masukkan teks terlebih dahulu.")
+
+else:
+    st.subheader("Deteksi Hoaks Politik")
+    text = st.text_area(
+        "Masukkan berita untuk dianalisis:",
+        key="hoax_text"
+    )
+
+    if st.button("Analisis Hoaks"):
+        if text.strip():
+            vector = fake_tfidf.transform([text])
+            result = fake_model.predict(vector)[0]
+            st.write("Hasil prediksi kelas:", result)
+        else:
+            st.warning("Masukkan teks terlebih dahulu.")
