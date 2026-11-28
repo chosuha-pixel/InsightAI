@@ -119,7 +119,7 @@ with st.sidebar:
 
     st.divider()
 
-       menu = st.selectbox(
+    menu = st.selectbox(
         "Pilih Fitur",
         [
             "Deteksi AI Text",
@@ -127,6 +127,7 @@ with st.sidebar:
         ],
         label_visibility="collapsed"
     )
+        
 
 
 # =====================================
