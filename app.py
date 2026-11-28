@@ -1,32 +1,16 @@
 
-import streamlit as st
-import joblib
+# Simpan teks secara terpisah
+if "ai_text_saved" not in st.session_state:
+    st.session_state.ai_text_saved = ""
 
-st.set_page_config(
-    page_title="InsightAI",
-    page_icon="🔍",
-    layout="centered"
-)
+if "hoax_text_saved" not in st.session_state:
+    st.session_state.hoax_text_saved = ""
 
-@st.cache_resource
-def load_models():
-    fake_model = joblib.load("insightai_fake_model.pkl")
-    fake_tfidf = joblib.load("insightai_fake_tfidf.pkl")
-    ai_model = joblib.load("insightai_ai_model.pkl")
-    ai_tfidf = joblib.load("insightai_ai_tfidf.pkl")
-    return fake_model, fake_tfidf, ai_model, ai_tfidf
+def save_ai_text():
+    st.session_state.ai_text_saved = st.session_state.ai_text_input
 
-fake_model, fake_tfidf, ai_model, ai_tfidf = load_models()
-
-# Menyimpan teks agar tidak hilang saat berpindah fitur
-if "ai_text" not in st.session_state:
-    st.session_state.ai_text = ""
-
-if "hoax_text" not in st.session_state:
-    st.session_state.hoax_text = ""
-
-st.title("InsightAI")
-st.caption("Deteksi Teks AI dan Berita Politik")
+def save_hoax_text():
+    st.session_state.hoax_text_saved = st.session_state.hoax_text_input
 
 menu = st.sidebar.selectbox(
     "Pilih fitur",
@@ -34,16 +18,23 @@ menu = st.sidebar.selectbox(
 )
 
 if menu == "Deteksi AI Text":
+
     st.subheader("Deteksi AI Text")
+
+    if "ai_text_input" not in st.session_state:
+        st.session_state.ai_text_input = st.session_state.ai_text_saved
 
     st.text_area(
         "Masukkan teks untuk mendeteksi AI:",
-        key="ai_text"
+        key="ai_text_input",
+        on_change=save_ai_text
     )
 
     if st.button("Analisis AI"):
-        if st.session_state.ai_text.strip():
-            vector = ai_tfidf.transform([st.session_state.ai_text])
+        text = st.session_state.ai_text_input
+
+        if text.strip():
+            vector = ai_tfidf.transform([text])
             result = ai_model.predict(vector)[0]
 
             if result == 1:
@@ -54,16 +45,23 @@ if menu == "Deteksi AI Text":
             st.warning("Masukkan teks terlebih dahulu.")
 
 else:
+
     st.subheader("Deteksi Hoaks Politik")
+
+    if "hoax_text_input" not in st.session_state:
+        st.session_state.hoax_text_input = st.session_state.hoax_text_saved
 
     st.text_area(
         "Masukkan berita untuk dianalisis:",
-        key="hoax_text"
+        key="hoax_text_input",
+        on_change=save_hoax_text
     )
 
     if st.button("Analisis Hoaks"):
-        if st.session_state.hoax_text.strip():
-            vector = fake_tfidf.transform([st.session_state.hoax_text])
+        text = st.session_state.hoax_text_input
+
+        if text.strip():
+            vector = fake_tfidf.transform([text])
             result = fake_model.predict(vector)[0]
 
             st.write("Hasil prediksi kelas:", result)
