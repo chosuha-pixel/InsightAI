@@ -2,10 +2,11 @@
 import streamlit as st
 import joblib
 
+# PAGE CONFIG
 st.set_page_config(
     page_title="InsightAI",
     page_icon="🔍",
-    layout="centered"
+    layout="wide"
 )
 
 # CSS
@@ -13,36 +14,47 @@ st.markdown("""
 <style>
 .stApp {
     background-color: #FFFFFF;
-    color: #1E293B;
+    color: #262626;
 }
 
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #F8FAFC;
-    border-right: 1px solid #E2E8F0;
+    background-color: #F8F8F8;
 }
 
+/* Input */
 .stTextArea textarea {
     background-color: #FFFFFF !important;
-    color: #1E293B !important;
-    border: 1px solid #CBD5E1 !important;
-    border-radius: 8px !important;
+    color: #262626 !important;
+    border: 1px solid #D6D6D6 !important;
+    border-radius: 10px !important;
 }
 
-.stButton > button,
-.stButton > button p,
-.stButton > button span,
-.stButton > button div {
+/* Tombol biru, tulisan putih */
+.stButton > button {
     background-color: #2563EB !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
     border: none !important;
     border-radius: 8px !important;
     font-weight: 600 !important;
-    height: 45px;
+}
+
+.stButton > button p,
+.stButton > button span,
+.stButton > button div {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
 .stButton > button:hover {
     background-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+}
+
+/* Dropdown */
+div[data-baseweb="select"] {
+    background-color: #FFFFFF;
 }
 
 </style>
@@ -78,27 +90,22 @@ for key, value in defaults.items():
 
 # SIDEBAR
 with st.sidebar:
-    st.title("InsightAI")
-    st.caption("Text Classification Platform")
-    st.divider()
-
-    menu = st.radio(
-        "Pilih Fitur",
+    menu = st.selectbox(
+        "Pilih fitur",
         ["Deteksi AI Text", "Deteksi Hoaks Politik"]
     )
 
 
 # HEADER
 st.title("InsightAI")
-st.caption("Platform Deteksi Teks Berbasis Machine Learning")
+st.caption("Deteksi Teks AI dan Berita Politik")
 st.divider()
 
 
-# AI TEXT DETECTOR
+# DETEKSI AI TEXT
 if menu == "Deteksi AI Text":
 
-    st.subheader("Deteksi AI Text")
-    st.write("Deteksi apakah teks dibuat oleh AI atau manusia.")
+    st.header("Deteksi AI Text")
 
     text = st.text_area(
         "",
@@ -110,7 +117,8 @@ if menu == "Deteksi AI Text":
 
     st.session_state.ai_text = text
 
-    if st.button("Analisis", use_container_width=True):
+    if st.button("Analisis AI", use_container_width=False):
+
         if text.strip():
             vector = ai_tfidf.transform([text])
             result = ai_model.predict(vector)[0]
@@ -119,8 +127,6 @@ if menu == "Deteksi AI Text":
             st.warning("Masukkan teks terlebih dahulu.")
 
     if st.session_state.ai_result is not None:
-        st.divider()
-        st.subheader("Hasil Analisis")
 
         if st.session_state.ai_result == 1:
             st.success("Teks terdeteksi sebagai AI")
@@ -128,11 +134,10 @@ if menu == "Deteksi AI Text":
             st.success("Teks terdeteksi sebagai Human")
 
 
-# POLITICAL HOAX DETECTOR
+# DETEKSI HOAKS POLITIK
 else:
 
-    st.subheader("Deteksi Hoaks Politik")
-    st.write("Klasifikasi teks berita politik berdasarkan dataset.")
+    st.header("Deteksi Hoaks Politik")
 
     text = st.text_area(
         "",
@@ -144,7 +149,8 @@ else:
 
     st.session_state.hoax_text = text
 
-    if st.button("Analisis", use_container_width=True):
+    if st.button("Analisis Hoaks", use_container_width=False):
+
         if text.strip():
             vector = fake_tfidf.transform([text])
             result = fake_model.predict(vector)[0]
@@ -153,11 +159,11 @@ else:
             st.warning("Masukkan berita terlebih dahulu.")
 
     if st.session_state.hoax_result is not None:
-        st.divider()
-        st.subheader("Hasil Analisis")
-        st.info(f"Hasil prediksi kelas: {st.session_state.hoax_result}")
+        st.info(
+            f"Hasil prediksi kelas: {st.session_state.hoax_result}"
+        )
 
 
 # FOOTER
 st.divider()
-st.caption("InsightAI © 2026 | Machine Learning")
+st.caption("InsightAI | Machine Learning Text Classification")
