@@ -116,6 +116,8 @@ if menu == "Deteksi AI Text":
     )
 
     st.session_state.ai_text = text
+    if not text.strip():
+        st.session_state.ai_result = None
 
     if st.button("Analisis AI", use_container_width=False):
 
