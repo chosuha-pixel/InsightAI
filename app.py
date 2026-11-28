@@ -119,14 +119,14 @@ with st.sidebar:
 
     st.divider()
 
-   menu = st.selectbox(
-    "Pilih Fitur",
-    [
-        "Deteksi AI Text",
-        "Deteksi Hoaks Politik"
-    ],
-    label_visibility="collapsed"
-)
+       menu = st.selectbox(
+        "Pilih Fitur",
+        [
+            "Deteksi AI Text",
+            "Deteksi Hoaks Politik"
+        ],
+        label_visibility="collapsed"
+    )
 
 
 # =====================================
