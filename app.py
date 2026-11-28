@@ -18,6 +18,13 @@ def load_models():
 
 fake_model, fake_tfidf, ai_model, ai_tfidf = load_models()
 
+# Menyimpan teks agar tidak hilang saat berpindah fitur
+if "ai_text" not in st.session_state:
+    st.session_state.ai_text = ""
+
+if "hoax_text" not in st.session_state:
+    st.session_state.hoax_text = ""
+
 st.title("InsightAI")
 st.caption("Deteksi Teks AI dan Berita Politik")
 
@@ -28,14 +35,15 @@ menu = st.sidebar.selectbox(
 
 if menu == "Deteksi AI Text":
     st.subheader("Deteksi AI Text")
-    text = st.text_area(
+
+    st.text_area(
         "Masukkan teks untuk mendeteksi AI:",
         key="ai_text"
     )
 
     if st.button("Analisis AI"):
-        if text.strip():
-            vector = ai_tfidf.transform([text])
+        if st.session_state.ai_text.strip():
+            vector = ai_tfidf.transform([st.session_state.ai_text])
             result = ai_model.predict(vector)[0]
 
             if result == 1:
@@ -47,15 +55,17 @@ if menu == "Deteksi AI Text":
 
 else:
     st.subheader("Deteksi Hoaks Politik")
-    text = st.text_area(
+
+    st.text_area(
         "Masukkan berita untuk dianalisis:",
         key="hoax_text"
     )
 
     if st.button("Analisis Hoaks"):
-        if text.strip():
-            vector = fake_tfidf.transform([text])
+        if st.session_state.hoax_text.strip():
+            vector = fake_tfidf.transform([st.session_state.hoax_text])
             result = fake_model.predict(vector)[0]
+
             st.write("Hasil prediksi kelas:", result)
         else:
-            st.warning("Masukkan teks terlebih dahulu.")
+            st.warning("Masukkan berita terlebih dahulu.")
