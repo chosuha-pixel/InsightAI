@@ -124,6 +124,7 @@ if menu == "Deteksi AI Text":
             result = ai_model.predict(vector)[0]
             st.session_state.ai_result = result
         else:
+            st.session_state.ai_result = None
             st.warning("Masukkan teks terlebih dahulu.")
 
     if st.session_state.ai_result is not None:
@@ -156,6 +157,7 @@ else:
             result = fake_model.predict(vector)[0]
             st.session_state.hoax_result = result
         else:
+            st.session_state.ai_result = None
             st.warning("Masukkan berita terlebih dahulu.")
 
     if st.session_state.hoax_result is not None:
